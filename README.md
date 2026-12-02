@@ -18,14 +18,14 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 
 | Fase | Pasta | Conteúdo | Situação |
 | --- | --- | --- | --- |
-| 0 | `fases/fase-0-inicial` | Projeto inicial em modo texto (versão base) | Feito
-| 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Feito
-| 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão
-| 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e desktop) | Pendente
-| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Pendente
-| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Pendente
-| 6 | `fases/fase-6-android` | Módulo Android e controles por toque | Pendente
-| 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente
+| 0 | `fases/fase-0-inicial` | Projeto inicial em modo texto (versão base) | Concluído |
+| 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Em revisão |
+| 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão |
+| 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
+| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Pendente |
+| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Pendente |
+| 6 | `fases/fase-6-android` | Módulo Android e controles por toque | Pendente |
+| 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente |
 
 ## Requisitos de ambiente
 
@@ -101,6 +101,28 @@ cd fases\fase-2-gradle
 
 Tutorial da migração, conceitos de Gradle e evidências: [fases/fase-2-gradle/docs/tutorial.md](fases/fase-2-gradle/docs/tutorial.md).
 
+### Fase 3 — libGDX (janela desktop)
+
+Requer JDK 17 e placa de vídeo com OpenGL 2.0 ou superior. Na primeira execução, o Gradle baixa o libGDX e o LWJGL3 do Maven Central.
+
+Linux/macOS:
+
+```bash
+cd fases/fase-3-libgdx
+./gradlew clean build                   # compila core e lwjgl3 e roda os 60 testes
+./gradlew :lwjgl3:run --console=plain   # abre a janela
+```
+
+Windows (PowerShell):
+
+```powershell
+cd fases\fase-3-libgdx
+.\gradlew.bat clean build
+.\gradlew.bat :lwjgl3:run --console=plain
+```
+
+Controles, estrutura e conceitos de libGDX: [fases/fase-3-libgdx/README.md](fases/fase-3-libgdx/README.md) e [fases/fase-3-libgdx/docs/tutorial.md](fases/fase-3-libgdx/docs/tutorial.md).
+
 > As instruções das próximas fases serão adicionadas aqui conforme cada fase for concluída.
 
 ## Organização do trabalho
@@ -108,12 +130,13 @@ Tutorial da migração, conceitos de Gradle e evidências: [fases/fase-2-gradle/
 - **Trello:** [Missão Marte Unifor — Projeto Integrador](https://trello.com/b/3FImjvV9/miss%C3%A3o-marte-unifor-projeto-integrador)
 - Colunas: **Backlog** → **Em andamento** → **Em revisão** → **Concluído**.
 - Cada tarefa tem um responsável, a sprint e critérios de aceite.
-- Fluxo de cada tarefa:
-  1. Criar uma branch a partir da `main` (ex.: `fase1/dominio`).
-  2. Fazer commits pequenos e descritivos.
-  3. Abrir um Pull Request.
-  4. **Outro integrante revisa.**
-  5. Fazer o merge e mover o cartão para **Concluído**.
+- Fluxo de cada fase:
+  1. Criar a branch da fase **a partir da branch da fase anterior** (ex.: `fase3/libgdx` sai de `fase2/gradle`).
+  2. Fazer commits pequenos e descritivos; cada commit deve compilar e passar nos testes.
+  3. O dono da fase abre o Pull Request com a **branch da fase anterior como base**.
+  4. **Outro integrante revisa** (o dono da fase seguinte).
+  5. Os merges seguem a ordem das fases; depois, mover o cartão para **Concluído**.
+- Nada é enviado direto para a `main`: toda mudança passa por um Pull Request revisado.
 - Padrão das mensagens de commit: `tipo(escopo): descrição`, com tipo `feat`, `fix`, `refactor`, `test`, `docs`, `build` ou `chore`.
 
 ## Segurança
