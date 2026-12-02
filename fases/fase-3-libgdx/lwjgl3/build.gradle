@@ -1,0 +1,25 @@
+// Launcher desktop: abre a janela e entrega o controle ao jogo do core.
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':core')
+
+    // Backend desktop (janela e OpenGL via LWJGL3) e as bibliotecas nativas de
+    // Windows, Linux e macOS. Mesma versão do gdx usado no core.
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+application {
+    mainClass = 'br.unifor.missaomarte.lwjgl3.Lwjgl3Launcher'
+}
+
+tasks.named('run') {
+    // Roda na raiz da fase, e não em lwjgl3/, para o ranking.json ficar em fases/fase-3-libgdx/.
+    workingDir = rootProject.projectDir
+
+    // No macOS o GLFW só funciona na primeira thread da JVM.
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
