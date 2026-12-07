@@ -1,0 +1,5 @@
+rootProject.name = 'missao-marte'
+
+// core: o jogo, independente de plataforma (regras, telas e ranking em arquivo).
+// lwjgl3: só o launcher da janela desktop. Na Fase 6 entra o módulo android.
+include 'core', 'lwjgl3'
