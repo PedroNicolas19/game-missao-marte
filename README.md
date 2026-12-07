@@ -22,7 +22,7 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 | 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Em revisão |
 | 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão |
 | 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
-| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Pendente |
+| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Em revisão |
 | 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Pendente |
 | 6 | `fases/fase-6-android` | Módulo Android e controles por toque | Pendente |
 | 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente |
@@ -122,6 +122,31 @@ cd fases\fase-3-libgdx
 ```
 
 Controles, estrutura e conceitos de libGDX: [fases/fase-3-libgdx/README.md](fases/fase-3-libgdx/README.md) e [fases/fase-3-libgdx/docs/tutorial.md](fases/fase-3-libgdx/docs/tutorial.md).
+
+### Fase 4 — interface gráfica (sprites, animações, sons e HUD)
+
+Mesmos requisitos da Fase 3, mais um dispositivo de som (ou a opção `semaudio`).
+
+Linux/macOS:
+
+```bash
+cd fases/fase-4-interface-grafica
+./gradlew clean build                                           # compila e roda os 141 testes
+./gradlew :lwjgl3:run --console=plain                           # abre a janela
+./gradlew :lwjgl3:run -Dmissaomarte.semente=4 --console=plain   # cenário reprodutível
+./gradlew :lwjgl3:run -Dmissaomarte.semaudio=true --console=plain   # sem áudio
+```
+
+Windows (PowerShell):
+
+```powershell
+cd fases\fase-4-interface-grafica
+.\gradlew.bat clean build
+.\gradlew.bat :lwjgl3:run --console=plain
+.\gradlew.bat :lwjgl3:run "-Dmissaomarte.semente=4" --console=plain
+```
+
+Controles, opções, créditos dos assets e tutorial: [fases/fase-4-interface-grafica/README.md](fases/fase-4-interface-grafica/README.md) e [fases/fase-4-interface-grafica/docs/tutorial.md](fases/fase-4-interface-grafica/docs/tutorial.md).
 
 > As instruções das próximas fases serão adicionadas aqui conforme cada fase for concluída.
 

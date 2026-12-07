@@ -1,0 +1,28 @@
+// A raiz não tem código: só guarda o que é comum aos módulos.
+
+// Versão do libGDX num único lugar. Os módulos usam sempre esta variável,
+// assim gdx, backend e nativos nunca ficam em versões diferentes.
+ext {
+    gdxVersion = '1.12.1'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'br.unifor'
+    version = '4.0'
+
+    repositories {
+        mavenCentral()
+    }
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    // Acentos do código e das mensagens funcionam em qualquer sistema (inclusive Windows).
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+}
