@@ -32,6 +32,19 @@ class MapaGeometriaTest {
     }
 
     @Test
+    void casaComFracaoFicaEntreAsDuasCasas() {
+        assertEquals((geometria.xTela(0) + geometria.xTela(1)) / 2f, geometria.xTela(0.5f), 1e-4f);
+        assertEquals(geometria.xTela(2), geometria.xTela(2f), 1e-4f, "sem fração dá o mesmo que a casa inteira");
+    }
+
+    @Test
+    void yComFracaoTambemEhInvertido() {
+        assertEquals((geometria.yTela(0) + geometria.yTela(1)) / 2f, geometria.yTela(0.5f), 1e-4f);
+        assertTrue(geometria.yTela(-0.3f) > geometria.yTela(0f), "subindo (y menor) fica mais alto na tela");
+        assertEquals(geometria.centroY(-2), geometria.centroY(-2f), 1e-4f);
+    }
+
+    @Test
     void ladoDoMapaInteiro() {
         assertEquals(11 * 46f, geometria.getLado());
     }

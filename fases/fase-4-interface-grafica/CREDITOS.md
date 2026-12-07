@@ -30,7 +30,7 @@ seu `License.txt`. A CC0 não exige atribuição; registramos mesmo assim.
 
 Páginas dos pacotes:
 
-- Space Shooter Redux: https://kenney.nl/assets/space-shooter-redux
+- Space Shooter Remastered (antes chamado Space Shooter Redux; o `License.txt` do pacote diz "Space Shooter (Remastered, plus fonts and sounds)"): https://kenney.nl/assets/space-shooter-remastered
 - Interface Sounds: https://kenney.nl/assets/interface-sounds
 - Sci-Fi Sounds: https://kenney.nl/assets/sci-fi-sounds
 - Music Jingles: https://kenney.nl/assets/music-jingles
