@@ -43,4 +43,21 @@ class TecladoParaAcaoTest {
         assertEquals(Acao.INVALIDA, TecladoParaAcao.converter(Keys.SPACE));
         assertEquals(Acao.INVALIDA, TecladoParaAcao.converter(Keys.NUM_1));
     }
+
+    /** No libGDX o direcional do controle tem o MESMO código das setas. */
+    @Test
+    void direcionalDoControleMoveComoAsSetas() {
+        assertEquals(Keys.UP, Keys.DPAD_UP);
+        assertEquals(Acao.CIMA, TecladoParaAcao.converter(Keys.DPAD_UP));
+        assertEquals(Acao.BAIXO, TecladoParaAcao.converter(Keys.DPAD_DOWN));
+        assertEquals(Acao.ESQUERDA, TecladoParaAcao.converter(Keys.DPAD_LEFT));
+        assertEquals(Acao.DIREITA, TecladoParaAcao.converter(Keys.DPAD_RIGHT));
+    }
+
+    @Test
+    void botaoAEmbarcaEBotaoBAborta() {
+        assertEquals(Acao.EMBARCAR, TecladoParaAcao.converter(Keys.BUTTON_A));
+        assertEquals(Acao.SAIR, TecladoParaAcao.converter(Keys.BUTTON_B));
+        assertEquals(Acao.INVALIDA, TecladoParaAcao.converter(Keys.BUTTON_X));
+    }
 }

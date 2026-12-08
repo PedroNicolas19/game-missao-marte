@@ -1,5 +1,6 @@
 package br.unifor.missaomarte.gdx.rede;
 
+import br.unifor.missaomarte.aplicacao.servidor.ConfiguracaoDoServidor;
 import br.unifor.missaomarte.aplicacao.servidor.Resposta;
 import org.junit.jupiter.api.Test;
 
@@ -54,5 +55,15 @@ class ServidorHttpConversaoTest {
     @Test
     void enderecoSemBarraNoFim() {
         assertEquals("http://localhost:8080", new ServidorHttp("http://localhost:8080/").getEnderecoBase());
+    }
+
+    /** O adaptador pergunta o endereço a cada requisição: trocar o servidor vale na hora, sem recriá-lo. */
+    @Test
+    void enderecoEConsultadoACadaUso() {
+        ConfiguracaoDoServidor[] emUso = {ConfiguracaoDoServidor.LOCAL};
+        ServidorHttp servidor = new ServidorHttp(() -> emUso[0]);
+        assertEquals("http://localhost:8080", servidor.getEnderecoBase());
+        emUso[0] = new ConfiguracaoDoServidor("jogo.exemplo.com", 443, true);
+        assertEquals("https://jogo.exemplo.com:443", servidor.getEnderecoBase());
     }
 }

@@ -122,4 +122,42 @@ class FormularioDeContaTest {
         certo.trocarModo();
         assertNull(certo.validar());
     }
+
+    @Test
+    void definirTextoAplicaAsMesmasRegrasDaDigitacao() {
+        FormularioDeConta f = new FormularioDeConta();
+        // Espaço, @ e acentos não entram pelo teclado; também não entram pela caixa nativa.
+        assertEquals(6, f.definirTexto(FormularioDeConta.Campo.NOME, "Lev i@ãé_7"));
+        assertEquals("Levi_7", f.getNome());
+        // 20 é o máximo: o excesso é descartado.
+        f.definirTexto(FormularioDeConta.Campo.NOME, "abcdefghijklmnopqrstuvwxyz");
+        assertEquals("abcdefghijklmnopqrst", f.getNome());
+    }
+
+    @Test
+    void definirTextoDaSenhaSubstituiEDescartaControle() {
+        FormularioDeConta f = new FormularioDeConta();
+        f.definirTexto(FormularioDeConta.Campo.SENHA, "primeira");
+        f.definirTexto(FormularioDeConta.Campo.SENHA, "nova\nsenha");
+        assertEquals("novasenha", f.getSenha());
+        assertEquals("*********", f.senhaMascarada());
+    }
+
+    @Test
+    void definirTextoNaoMudaOCampoAtivo() {
+        FormularioDeConta f = new FormularioDeConta();
+        f.definirTexto(FormularioDeConta.Campo.SENHA, "12345678");
+        assertEquals(FormularioDeConta.Campo.NOME, f.getCampoAtivo());
+    }
+
+    @Test
+    void selecionarEscolheOCampoTocado() {
+        FormularioDeConta f = new FormularioDeConta();
+        f.selecionar(FormularioDeConta.Campo.SENHA);
+        assertEquals(FormularioDeConta.Campo.SENHA, f.getCampoAtivo());
+        f.digitar('x');
+        assertEquals("x", f.getSenha());
+        f.selecionar(FormularioDeConta.Campo.NOME);
+        assertEquals(FormularioDeConta.Campo.NOME, f.getCampoAtivo());
+    }
 }

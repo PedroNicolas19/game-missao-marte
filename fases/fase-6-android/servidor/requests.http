@@ -1,8 +1,12 @@
 ### Chamadas de exemplo da API do Missão Marte (servidor em http://localhost:8080).
 ### Funciona no IntelliJ (HTTP Client) e no VS Code (extensão REST Client).
 ### Para o PowerShell e o curl, veja a seção "API" do README da fase.
+### No navegador: http://localhost:8080/swagger-ui.html (Swagger UI, com o botão Authorize).
 
 @base = http://localhost:8080
+
+### 0. Verificação de saúde (Fase 6): pública, 200 com {"status":"ok"}
+GET {{base}}/api/saude
 
 ### 1. Cadastro (201; repita para ver o 409)
 POST {{base}}/api/usuarios

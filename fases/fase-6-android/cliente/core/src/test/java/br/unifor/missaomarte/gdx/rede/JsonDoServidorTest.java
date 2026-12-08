@@ -145,4 +145,19 @@ class JsonDoServidorTest {
         String mensagem = JsonDoServidor.mensagemDeErro(500, html);
         assertEquals("O servidor está com problemas. Tente novamente mais tarde.", mensagem);
     }
+
+    @Test
+    void leOStatusDaSaude() {
+        assertEquals("ok", JsonDoServidor.lerSaude("{\"status\":\"ok\"}"));
+        assertThrows(JsonDoServidor.RespostaInvalidaException.class, () -> JsonDoServidor.lerSaude("{}"));
+        assertThrows(JsonDoServidor.RespostaInvalidaException.class, () -> JsonDoServidor.lerSaude("<html></html>"));
+    }
+
+    @Test
+    void vazioFazOPapelDoIsBlank() {
+        assertTrue(JsonDoServidor.vazio(null));
+        assertTrue(JsonDoServidor.vazio(""));
+        assertTrue(JsonDoServidor.vazio(" \t\n"));
+        assertEquals(false, JsonDoServidor.vazio(" x "));
+    }
 }
