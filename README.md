@@ -24,7 +24,7 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 | 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
 | 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Concluído |
 | 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Em revisão |
-| 6 | `fases/fase-6-android` | Módulo Android e controles por toque | Pendente |
+| 6 | `fases/fase-6-android` | Módulo Android, controles por toque e servidor configurável no jogo | Em revisão |
 | 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente |
 
 ## Requisitos de ambiente
@@ -33,7 +33,7 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 - Git.
 - A partir da Fase 2, o Gradle **não** precisa estar instalado: usamos o Gradle Wrapper (`./gradlew`).
 - A partir da Fase 3: placa de vídeo com OpenGL 2.0 ou superior.
-- Fase 6: Android SDK para gerar o APK.
+- Fase 6: Android SDK (plataforma 35 e build-tools 34.0.0) só para gerar o APK; sem ele, o desktop compila normalmente.
 
 ## Como executar
 
@@ -172,6 +172,31 @@ Linux/macOS: `./gradlew` no lugar de `.\gradlew.bat` e `export MISSAOMARTE_TOKEN
 Com o servidor no ar, a documentação interativa da API (Swagger UI) fica em http://localhost:8080/swagger-ui.html.
 
 API, configuração, controles e tutorial: [fases/fase-5-servidor-ranking/README.md](fases/fase-5-servidor-ranking/README.md) e [fases/fase-5-servidor-ranking/docs/tutorial.md](fases/fase-5-servidor-ranking/docs/tutorial.md).
+
+### Fase 6 — Android e controles por toque
+
+O mesmo jogo da Fase 5 no Android, com botões virtuais, toque nos menus e uma tela para configurar o servidor (menu, opção 6). O módulo `android` só entra no build se o Android SDK estiver configurado em `cliente/local.properties` (`sdk.dir=...`) ou em `ANDROID_HOME`.
+
+Windows (PowerShell):
+
+```powershell
+# terminal 1: servidor
+cd fases\fase-6-android\servidor
+.\gradlew.bat test                          # 59 testes da API
+$env:MISSAOMARTE_TOKEN_SEGREDO = "troque-por-um-texto-aleatorio-de-32-ou-mais-caracteres"
+.\gradlew.bat bootRun --console=plain       # http://localhost:8080
+
+# terminal 2: cliente
+cd fases\fase-6-android\cliente
+.\gradlew.bat clean build                   # 242 testes (e os APKs, se houver SDK)
+.\gradlew.bat :lwjgl3:run --console=plain
+.\gradlew.bat :lwjgl3:run "-Dmissaomarte.toque=true" --console=plain   # simula o celular: o mouse é o dedo
+.\gradlew.bat :android:assembleDebug        # APK em android\build\outputs\apk\debug\
+```
+
+Linux/macOS: `./gradlew` no lugar de `.\gradlew.bat` e `export MISSAOMARTE_TOKEN_SEGREDO=...`.
+
+Instalação no celular ou emulador, controles, opções e tutorial: [fases/fase-6-android/README.md](fases/fase-6-android/README.md) e [fases/fase-6-android/docs/tutorial.md](fases/fase-6-android/docs/tutorial.md). Publicação do servidor (Wi-Fi local ou contêiner): [fases/fase-6-android/servidor/DEPLOY.md](fases/fase-6-android/servidor/DEPLOY.md).
 
 > As instruções das próximas fases serão adicionadas aqui conforme cada fase for concluída.
 
