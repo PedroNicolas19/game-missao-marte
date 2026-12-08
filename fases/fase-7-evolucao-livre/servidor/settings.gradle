@@ -1,0 +1,2 @@
+// Build próprio do servidor, independente do cliente (cada um com o seu wrapper).
+rootProject.name = 'missao-marte-servidor'
