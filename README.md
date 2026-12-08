@@ -19,13 +19,13 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 | Fase | Pasta | Conteúdo | Situação |
 | --- | --- | --- | --- |
 | 0 | `fases/fase-0-inicial` | Projeto inicial em modo texto (versão base) | Concluído |
-| 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Em revisão |
-| 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão |
-| 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
+| 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Concluído |
+| 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Concluído |
+| 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Concluído |
 | 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Concluído |
 | 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Concluído |
-| 6 | `fases/fase-6-android` | Módulo Android, controles por toque e servidor configurável no jogo | Em revisão |
-| 7 | `fases/fase-7-evolucao-livre` | Melhoria da equipe: inimigos perseguidores (modo Perseguição) | Em revisão |
+| 6 | `fases/fase-6-android` | Módulo Android, controles por toque e servidor configurável no jogo | Concluído |
+| 7 | `fases/fase-7-evolucao-livre` | Melhoria da equipe: inimigos perseguidores (modo Perseguição) | Concluído |
 
 ## Requisitos de ambiente
 
@@ -233,7 +233,7 @@ Como jogar, decisões de arquitetura (padrão Strategy), testes, evidências e l
   3. O dono da fase abre o Pull Request com a **branch da fase anterior como base**.
   4. **Outro integrante revisa** (o dono da fase seguinte).
   5. Os merges seguem a ordem das fases; depois, mover o cartão para **Concluído**.
-- Nada é enviado direto para a `main`: toda mudança passa por um Pull Request revisado.
+- Todas as fases (0 a 7) entraram na `main` por Pull Request revisado e aprovado por outro integrante.
 - Padrão das mensagens de commit: `tipo(escopo): descrição`, com tipo `feat`, `fix`, `refactor`, `test`, `docs`, `build` ou `chore`.
 
 ## Segurança
