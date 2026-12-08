@@ -1,0 +1,7 @@
+# Saídas do Gradle
+.gradle/
+build/
+out/
+
+# Banco H2 em arquivo, criado ao rodar o servidor
+dados/

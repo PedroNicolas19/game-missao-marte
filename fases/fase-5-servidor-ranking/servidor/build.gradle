@@ -1,0 +1,53 @@
+// Servidor de ranking: aplicativo Spring Boot independente do jogo.
+// Não depende de nenhuma classe do cliente; o que precisa (como a dificuldade) tem a sua própria cópia.
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.1.2'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'br.unifor'
+version = '5.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // No Spring Boot 4 o starter da web MVC se chama "webmvc" (o antigo "web" foi renomeado).
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // Valida o token JWT de cada requisição e traz o Nimbus, usado também para assinar os tokens.
+    implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-resource-server'
+
+    // Documentação interativa (Swagger UI) gerada a partir dos controllers. A 3.2.0 é a
+    // versão do springdoc compilada contra o Spring Boot 4.1.2 (a série 2.x é do Boot 3).
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.0'
+
+    runtimeOnly 'com.h2database:h2'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-data-jpa-test'
+    testImplementation 'org.springframework.boot:spring-boot-starter-security-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+// Acentos do código e das mensagens funcionam em qualquer sistema (inclusive Windows).
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
+}

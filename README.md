@@ -22,8 +22,8 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 | 1 | `fases/fase-1-refatoracao` | Refatoração em camadas (domínio, aplicação, console, infraestrutura) | Em revisão |
 | 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão |
 | 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
-| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Em revisão |
-| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Pendente |
+| 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Concluído |
+| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Em revisão |
 | 6 | `fases/fase-6-android` | Módulo Android e controles por toque | Pendente |
 | 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente |
 
@@ -147,6 +147,31 @@ cd fases\fase-4-interface-grafica
 ```
 
 Controles, opções, créditos dos assets e tutorial: [fases/fase-4-interface-grafica/README.md](fases/fase-4-interface-grafica/README.md) e [fases/fase-4-interface-grafica/docs/tutorial.md](fases/fase-4-interface-grafica/docs/tutorial.md).
+
+### Fase 5 — servidor de ranking (Spring Boot) e cliente com ranking global
+
+Dois aplicativos independentes, cada um com o seu wrapper: o servidor usa Gradle 9.8.2 e Spring Boot 4.1.2; o cliente continua no Gradle 8.7. Use dois terminais.
+
+Windows (PowerShell):
+
+```powershell
+# terminal 1: servidor
+cd fases\fase-5-servidor-ranking\servidor
+.\gradlew.bat test                          # 54 testes da API
+$env:MISSAOMARTE_TOKEN_SEGREDO = "troque-por-um-texto-aleatorio-de-32-ou-mais-caracteres"
+.\gradlew.bat bootRun --console=plain       # http://localhost:8080
+
+# terminal 2: cliente
+cd fases\fase-5-servidor-ranking\cliente
+.\gradlew.bat clean build                   # 184 testes
+.\gradlew.bat :lwjgl3:run --console=plain
+```
+
+Linux/macOS: `./gradlew` no lugar de `.\gradlew.bat` e `export MISSAOMARTE_TOKEN_SEGREDO=...`.
+
+Com o servidor no ar, a documentação interativa da API (Swagger UI) fica em http://localhost:8080/swagger-ui.html.
+
+API, configuração, controles e tutorial: [fases/fase-5-servidor-ranking/README.md](fases/fase-5-servidor-ranking/README.md) e [fases/fase-5-servidor-ranking/docs/tutorial.md](fases/fase-5-servidor-ranking/docs/tutorial.md).
 
 > As instruções das próximas fases serão adicionadas aqui conforme cada fase for concluída.
 
