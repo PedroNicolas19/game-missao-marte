@@ -1,0 +1,37 @@
+// Repositórios dos plugins: o Android Gradle Plugin (AGP) vem do google().
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+rootProject.name = 'missao-marte'
+
+// core: o jogo, independente de plataforma (regras, telas e ranking em arquivo).
+// lwjgl3: só o launcher da janela desktop.
+// android: só o launcher Android (Fase 6). Entra no build APENAS se o Android SDK
+// existir; sem ele, quem só tem o desktop continua compilando e testando normalmente.
+include 'core', 'lwjgl3'
+
+static File androidSdk(File raiz) {
+    File local = new File(raiz, 'local.properties')
+    if (local.isFile()) {
+        Properties propriedades = new Properties()
+        local.withInputStream { propriedades.load(it) }
+        String sdkDir = propriedades.getProperty('sdk.dir')
+        if (sdkDir) {
+            return new File(sdkDir)
+        }
+    }
+    String variavel = System.getenv('ANDROID_HOME') ?: System.getenv('ANDROID_SDK_ROOT')
+    return variavel ? new File(variavel) : null
+}
+
+File sdk = androidSdk(settingsDir)
+if (sdk != null && new File(sdk, 'platforms').isDirectory()) {
+    include 'android'
+} else {
+    println 'Android SDK não encontrado (local.properties ou ANDROID_HOME): módulo android fora do build.'
+}

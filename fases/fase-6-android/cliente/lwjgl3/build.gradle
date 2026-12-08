@@ -1,0 +1,36 @@
+// Launcher desktop: abre a janela e entrega o controle ao jogo do core.
+apply plugin: 'application'
+
+dependencies {
+    implementation project(':core')
+
+    // Backend desktop (janela e OpenGL via LWJGL3) e as bibliotecas nativas de
+    // Windows, Linux e macOS. Mesma versão do gdx usado no core.
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+}
+
+// As imagens e os sons ficam em core/assets (convenção do libGDX). No desktop essa
+// pasta entra no classpath, e o Gdx.files.internal("imagens/nave.png") os encontra.
+sourceSets.main.resources.srcDirs += [rootProject.file('core/assets')]
+
+application {
+    mainClass = 'br.unifor.missaomarte.lwjgl3.Lwjgl3Launcher'
+}
+
+tasks.named('run') {
+    // Roda na raiz do cliente, e não em lwjgl3/, para o ranking.json ficar em fases/fase-6-android/cliente/.
+    workingDir = rootProject.projectDir
+
+    // Repassa ao jogo as opções -Dmissaomarte.* dadas ao gradlew (semente, semaudio, servidor, toque).
+    System.properties.each { chave, valor ->
+        if (chave.toString().startsWith('missaomarte.')) {
+            systemProperty chave.toString(), valor.toString()
+        }
+    }
+
+    // No macOS o GLFW só funciona na primeira thread da JVM.
+    if (System.getProperty('os.name').toLowerCase().contains('mac')) {
+        jvmArgs '-XstartOnFirstThread'
+    }
+}
