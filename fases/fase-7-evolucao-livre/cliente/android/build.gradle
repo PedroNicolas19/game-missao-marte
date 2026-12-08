@@ -1,0 +1,113 @@
+// Launcher Android (Fase 6). Só entra no build se o Android SDK existir (settings.gradle).
+//
+// Versões: AGP 8.6.1 é compatível com o Gradle 8.7 do wrapper e com o JDK 17, e
+// suporta até a API 35 (tabela de compatibilidade do AGP). Plataforma 35 e
+// build-tools 34.0.0, como pede a fase.
+plugins {
+    id 'com.android.application' version '8.6.1'
+}
+
+// Servidor padrão gravado no BuildConfig: -PservidorPadrao=http://10.0.2.2:8080.
+// Validado por expressão regular ANTES de virar constante do código gerado: um
+// valor com aspas ou barra invertida quebraria (ou injetaria código em) BuildConfig.java.
+// Vazio = http://localhost:8080 (com adb reverse, alcança o PC).
+def servidorPadrao = (project.findProperty('servidorPadrao') ?: '').toString().trim()
+def formatoDoServidor = ~/^https?:\/\/[A-Za-z0-9.-]{1,253}(:[0-9]{1,5})?\/?$/
+if (!servidorPadrao.isEmpty() && !(servidorPadrao ==~ formatoDoServidor)) {
+    throw new GradleException("-PservidorPadrao inválido: use http(s)://endereço[:porta], " +
+            "só com letras, números, ponto e hífen no endereço (ex.: http://10.0.2.2:8080).")
+}
+
+android {
+    namespace 'br.unifor.missaomarte.android'
+    compileSdk 35
+    buildToolsVersion '34.0.0'
+
+    defaultConfig {
+        applicationId 'br.unifor.missaomarte'
+        minSdk 26
+        targetSdk 35
+        versionCode 7
+        versionName '7.0'
+        buildConfigField 'String', 'SERVIDOR_PADRAO', "\"${servidorPadrao}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    buildTypes {
+        // HTTP sem criptografia só no debug (servidor de teste na rede local).
+        // O release aceita apenas HTTPS: usesCleartextTraffic=false no manifesto.
+        debug {
+            manifestPlaceholders = [trafegoSemCriptografia: 'true']
+        }
+        release {
+            manifestPlaceholders = [trafegoSemCriptografia: 'false']
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            // As imagens e os sons são os MESMOS do desktop: nenhum arquivo duplicado.
+            assets.srcDirs = [rootProject.file('core/assets')]
+            // Bibliotecas nativas (.so) extraídas pela tarefa copiarNativos.
+            jniLibs.srcDirs = ['libs']
+        }
+    }
+
+    lint {
+        // O build não para por avisos de lint; erros continuam parando.
+        abortOnError true
+        checkReleaseBuilds false
+    }
+}
+
+// As bibliotecas nativas do libGDX vêm dentro de .jar, uma por arquitetura.
+configurations {
+    nativos
+}
+
+dependencies {
+    implementation project(':core')
+    // O core já expõe o gdx (api), mas o launcher usa classes do gdx diretamente:
+    // declarar aqui evita o erro "cannot access Application" se o core mudar para implementation.
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-backend-android:$gdxVersion"
+
+    nativos "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-armeabi-v7a"
+    nativos "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-arm64-v8a"
+    nativos "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86"
+    nativos "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-x86_64"
+}
+
+// Extrai os .so de cada .jar para libs/<arquitetura>/. Sem isso, o APK sai sem a
+// libgdx.so e o aplicativo abre e fecha na hora (UnsatisfiedLinkError).
+tasks.register('copiarNativos') {
+    def jars = configurations.nativos
+    def destino = file('libs')
+    inputs.files(jars)
+    outputs.dir(destino)
+    doFirst {
+        jars.files.each { jar ->
+            def arquitetura = ['armeabi-v7a', 'arm64-v8a', 'x86_64', 'x86'].find { jar.name.endsWith("natives-${it}.jar") }
+            if (arquitetura) {
+                copy {
+                    from zipTree(jar)
+                    into new File(destino, arquitetura)
+                    include '*.so'
+                }
+            }
+        }
+    }
+}
+
+tasks.matching { it.name.contains('merge') && it.name.contains('JniLibFolders') }.configureEach {
+    dependsOn 'copiarNativos'
+}

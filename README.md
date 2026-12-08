@@ -23,9 +23,9 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 | 2 | `fases/fase-2-gradle` | Build com Gradle Wrapper e testes com JUnit 5 | Em revisão |
 | 3 | `fases/fase-3-libgdx` | Introdução ao libGDX (módulos `core` e `lwjgl3`) | Em revisão |
 | 4 | `fases/fase-4-interface-grafica` | Interface gráfica com sprites, HUD, animações e áudio | Concluído |
-| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Em revisão |
+| 5 | `fases/fase-5-servidor-ranking` | Servidor Spring Boot com ranking global e integração com o cliente | Concluído |
 | 6 | `fases/fase-6-android` | Módulo Android, controles por toque e servidor configurável no jogo | Em revisão |
-| 7 | `fases/fase-7-evolucao-livre` | Melhoria escolhida pela equipe | Pendente |
+| 7 | `fases/fase-7-evolucao-livre` | Melhoria da equipe: inimigos perseguidores (modo Perseguição) | Em revisão |
 
 ## Requisitos de ambiente
 
@@ -33,7 +33,7 @@ Cada fase fica numa pasta própria em `fases/`. Uma fase nova começa como cópi
 - Git.
 - A partir da Fase 2, o Gradle **não** precisa estar instalado: usamos o Gradle Wrapper (`./gradlew`).
 - A partir da Fase 3: placa de vídeo com OpenGL 2.0 ou superior.
-- Fase 6: Android SDK (plataforma 35 e build-tools 34.0.0) só para gerar o APK; sem ele, o desktop compila normalmente.
+- Fases 6 e 7: Android SDK (plataforma 35 e build-tools 34.0.0) só para gerar o APK; sem ele, o desktop compila normalmente.
 
 ## Como executar
 
@@ -198,7 +198,29 @@ Linux/macOS: `./gradlew` no lugar de `.\gradlew.bat` e `export MISSAOMARTE_TOKEN
 
 Instalação no celular ou emulador, controles, opções e tutorial: [fases/fase-6-android/README.md](fases/fase-6-android/README.md) e [fases/fase-6-android/docs/tutorial.md](fases/fase-6-android/docs/tutorial.md). Publicação do servidor (Wi-Fi local ou contêiner): [fases/fase-6-android/servidor/DEPLOY.md](fases/fase-6-android/servidor/DEPLOY.md).
 
-> As instruções das próximas fases serão adicionadas aqui conforme cada fase for concluída.
+### Fase 7 — Evolução livre: inimigos perseguidores
+
+A melhoria da equipe: na Nova missão, o jogador escolhe os **inimigos**. Os **Clássicos** andam ao acaso, como antes; os **Perseguidores** andam em direção à nave, em turnos alternados. O modo clássico continua idêntico ao da Fase 6, e o servidor não mudou.
+
+Windows (PowerShell):
+
+```powershell
+# terminal 1: servidor (igual à Fase 6)
+cd fases\fase-7-evolucao-livre\servidor
+.\gradlew.bat test                          # 59 testes da API
+.\gradlew.bat bootRun --console=plain       # http://localhost:8080
+
+# terminal 2: cliente
+cd fases\fase-7-evolucao-livre\cliente
+.\gradlew.bat clean build                   # 284 testes (e os APKs, se houver SDK)
+.\gradlew.bat :lwjgl3:run --console=plain   # Nova missão: setas para cima/baixo escolhem os inimigos
+.\gradlew.bat :lwjgl3:run "-Dmissaomarte.toque=true" --console=plain
+.\gradlew.bat :android:assembleDebug
+```
+
+Linux/macOS: `./gradlew` no lugar de `.\gradlew.bat`.
+
+Como jogar, decisões de arquitetura (padrão Strategy), testes, evidências e limitações: [fases/fase-7-evolucao-livre/README.md](fases/fase-7-evolucao-livre/README.md) e [fases/fase-7-evolucao-livre/docs/tutorial.md](fases/fase-7-evolucao-livre/docs/tutorial.md).
 
 ## Organização do trabalho
 

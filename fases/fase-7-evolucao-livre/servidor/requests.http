@@ -1,0 +1,68 @@
+### Chamadas de exemplo da API do Missão Marte (servidor em http://localhost:8080).
+### Funciona no IntelliJ (HTTP Client) e no VS Code (extensão REST Client).
+### Para o PowerShell e o curl, veja a seção "API" do README da fase.
+### No navegador: http://localhost:8080/swagger-ui.html (Swagger UI, com o botão Authorize).
+
+@base = http://localhost:8080
+
+### 0. Verificação de saúde (Fase 6): pública, 200 com {"status":"ok"}
+GET {{base}}/api/saude
+
+### 1. Cadastro (201; repita para ver o 409)
+POST {{base}}/api/usuarios
+Content-Type: application/json
+
+{"nome": "Piloto_1", "senha": "senha-forte-1"}
+
+### 2. Cadastro inválido (400 com a lista "erros")
+POST {{base}}/api/usuarios
+Content-Type: application/json
+
+{"nome": "ab", "senha": "123"}
+
+### 3. Login com senha errada (401, mesma resposta de usuário inexistente)
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"nome": "Piloto_1", "senha": "senha-errada"}
+
+### 4. Login (200). Copie o "token" da resposta para a variável abaixo.
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{"nome": "Piloto_1", "senha": "senha-forte-1"}
+
+###
+@token = COLE_O_TOKEN_AQUI
+
+### 5. Ranking sem token (401)
+GET {{base}}/api/ranking
+
+### 6. Registrar uma vitória (201). O "usuario" do corpo é ignorado: vale o do token.
+POST {{base}}/api/partidas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"dificuldade": "MEDIO", "resultado": "VITORIA", "pontuacao": 58, "duracaoSegundos": 40, "movimentos": 37, "usuario": "outro"}
+
+### 7. Registrar uma derrota (201)
+POST {{base}}/api/partidas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"dificuldade": "DIFICIL", "resultado": "DERROTA", "pontuacao": -8, "duracaoSegundos": 25, "movimentos": 20}
+
+### 8. Dificuldade inválida (400)
+POST {{base}}/api/partidas
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{"dificuldade": "IMPOSSIVEL", "resultado": "VITORIA", "pontuacao": 10, "duracaoSegundos": 10, "movimentos": 10}
+
+### 9. Meu histórico (mais recente primeiro)
+GET {{base}}/api/partidas/minhas?pagina=0&tamanho=10
+Authorization: Bearer {{token}}
+
+### 10. Ranking global (Top 10, uma linha por jogador)
+GET {{base}}/api/ranking
+Authorization: Bearer {{token}}

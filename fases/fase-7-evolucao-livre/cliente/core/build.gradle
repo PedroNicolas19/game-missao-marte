@@ -1,0 +1,21 @@
+// O jogo em si. Não sabe em que plataforma está rodando (desktop agora, Android na Fase 6).
+apply plugin: 'java-library'
+
+dependencies {
+    // api: quem depende do core (o launcher) também enxerga as classes do libGDX,
+    // porque a classe do jogo estende com.badlogic.gdx.Game.
+    api "com.badlogicgames.gdx:gdx:$gdxVersion"
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.10.2'
+    // O launcher é obrigatório no Gradle 9 e opcional no 8.7.
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    // Mostra o resultado de cada teste no console.
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat = 'full'
+    }
+}

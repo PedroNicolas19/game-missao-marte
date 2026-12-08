@@ -1,0 +1,8 @@
+# Só o necessário vai para o contexto do docker build.
+.gradle/
+build/
+out/
+dados/
+*.http
+*.md
+.idea/

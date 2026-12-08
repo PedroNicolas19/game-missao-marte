@@ -1,0 +1,12 @@
+# Saídas do Gradle e de compilações antigas
+.gradle/
+build/
+out/
+
+# Gerado ao jogar
+ranking.json
+
+# Caminho do Android SDK desta máquina (cada um tem o seu)
+local.properties
+# Bibliotecas nativas extraídas dos .jar do libGDX a cada build (android/build.gradle)
+android/libs/
